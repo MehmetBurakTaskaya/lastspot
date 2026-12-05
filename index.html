@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lastspot: grab the first parking space, or drive on to the door?</title>
+    <meta
+      name="description"
+      content="Three identical car parks, the same drivers arriving and leaving at the same moments, three ways to pick a space. See who is at the door first, and what it costs everyone else."
+    />
+    <meta name="author" content="Mehmet Burak Taşkaya" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Grab the first parking space, or drive on to the door?" />
+    <meta
+      property="og:description"
+      content="Meek, optimistic or prudent: the same drivers, three parking strategies, side by side. An interactive simulation."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://mehmetburaktaskaya.github.io/lastspot/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set before first paint, so a dark-mode visitor never sees a flash of the light theme.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to the simulation</a>
+
+    <header class="masthead">
+      <div class="masthead-text">
+        <h1>Grab the first space, or drive on to the door?</h1>
+        <p class="deck">
+          One car park, built three times. The same drivers turn up at the same moments and stay
+          just as long. The only thing that changes is how they decide where to stop.
+        </p>
+      </div>
+      <button class="quiet" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span id="theme-label">Dark</span>
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="stage" id="stage" aria-label="Simulation">
+        <div class="transport">
+          <button class="primary" id="play" type="button" aria-keyshortcuts="Space">Pause</button>
+          <button id="restart" type="button" aria-keyshortcuts="R">Restart</button>
+          <button id="follow" type="button" aria-keyshortcuts="F">Follow a driver</button>
+          <button id="skip" type="button" aria-keyshortcuts="S">Skip to closing</button>
+
+          <div class="stepper" role="group" aria-label="Time scale">
+            <button id="slower" type="button" aria-label="Slower" aria-keyshortcuts="[">−</button>
+            <output id="speed" aria-live="off">60×</output>
+            <button id="faster" type="button" aria-label="Faster" aria-keyshortcuts="]">+</button>
+          </div>
+
+          <p class="lot-clock">
+            <span class="visually-hidden">Time since the gate opened</span
+            ><output id="clock">0:00</output>
+          </p>
+
+          <div class="seed">
+            <label for="seed">Seed</label>
+            <input id="seed" type="number" min="0" max="999999" step="1" inputmode="numeric" />
+            <button id="reseed" type="button" aria-keyshortcuts="N">New seed</button>
+          </div>
+        </div>
+
+        <div id="lanes"></div>
+
+        <div class="verdict" id="verdict" aria-live="polite">
+          <p class="verdict-line" id="verdict-line"></p>
+          <p class="verdict-detail" id="verdict-detail"></p>
+        </div>
+
+        <div class="tries" aria-label="Setups to try">
+          <span class="tries-label">Try</span>
+          <button type="button" data-preset="default">Meek, optimistic, prudent</button>
+          <button type="button" data-preset="quiet">A quiet morning</button>
+          <button type="button" data-preset="full">Nearly full</button>
+          <button type="button" data-preset="mixed">One lot with all three in it</button>
+          <button type="button" data-preset="threshold">A rule of thumb instead</button>
+          <button type="button" data-preset="paper">The lot from the paper</button>
+          <button type="button" data-preset="long">A long lot and no hurry</button>
+        </div>
+
+        <div class="legend" aria-label="Legend">
+          <ul>
+            <li>
+              <span class="ramp" aria-hidden="true"></span>
+              <span id="ramp-label">Time lost: none to a lot</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <path d="M17 8H3" fill="none" stroke="var(--accent)" stroke-width="1.6" />
+                <rect x="1" y="4.5" width="9" height="7" rx="2" fill="currentColor" />
+              </svg>
+              A newcomer and the line it drove
+            </li>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <circle cx="9" cy="8" r="2.6" fill="currentColor" />
+              </svg>
+              Walking to the door
+            </li>
+            <li>
+              <span class="swatch swatch-drive" aria-hidden="true"></span>Driving
+              <span class="swatch swatch-walk" aria-hidden="true"></span>Walking
+            </li>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <path d="M9 2v12" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+              1 in 10 took longer
+            </li>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <path
+                  d="M9 3l5 5-5 5-5-5z"
+                  fill="var(--paper)"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+              </svg>
+              Worst case
+            </li>
+          </ul>
+          <p>
+            Each lot is one row of spaces seen from above, the door on the left and the gate on the
+            right. A car’s colour says how much time its driver lost against driving straight to the
+            best space that was free when they came in. Below the tarmac every space has a column,
+            with time running down: a streak is one car’s stay, so the gaps are spaces nobody used.
+            The bar under that is the average driver’s time on a scale shared by the three lots.
+            Click a car or a streak to follow the same driver in all three.
+          </p>
+        </div>
+      </section>
+
+      <aside class="settings" aria-label="Settings">
+        <details id="settings-details">
+          <summary>Settings</summary>
+          <form id="settings" onsubmit="return false;"></form>
+          <div class="settings-actions">
+            <button id="copy-link" type="button">Copy link to this setup</button>
+            <button id="reset" type="button">Reset settings</button>
+            <button id="shortcuts-open" type="button" aria-keyshortcuts="?">
+              Keyboard shortcuts
+            </button>
+          </div>
+        </details>
+      </aside>
+
+      <section class="panel analysis" id="analysis" aria-labelledby="analysis-title">
+        <div class="panel-head">
+          <h2 id="analysis-title">It depends on how full the lot is</h2>
+          <p>
+            One afternoon is a small sample, and it starts from an empty lot. Here the gate never
+            closes. The same lot is run at <span id="sweep-count"></span> levels of crowding, from
+            nearly empty to more cars than it can hold, with <span id="sweep-cars"></span> drivers
+            per level and rule after a warm-up. Everything else is as set above.
+          </p>
+        </div>
+        <div class="analysis-controls">
+          <button class="primary" id="analysis-run" type="button" aria-keyshortcuts="A">
+            Run it again
+          </button>
+          <p id="analysis-status" role="status"></p>
+        </div>
+        <canvas
+          id="sweep"
+          role="img"
+          aria-label="Average time per driver against how full the lot is, one line per rule."
+        ></canvas>
+        <ul class="run-key" aria-label="Marks in the chart">
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            Two rules swap places here
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 1v14"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="1.5"
+                stroke-dasharray="3 3"
+              />
+            </svg>
+            The settings above
+          </li>
+          <li>
+            <span class="swatch swatch-over" aria-hidden="true"></span>
+            More cars than spaces: some are turned away
+          </li>
+        </ul>
+        <p class="analysis-summary" id="sweep-summary"></p>
+
+        <h3 class="sub-title" id="lone-title">Good for everyone, or good for you?</h3>
+        <p class="sub-deck">
+          The chart compares lots where everybody follows the same rule. That is not the choice a
+          driver has. So each row below is a lot where 97 drivers in 100 follow one rule and one in
+          100 follows each of the other three: enough to measure, too few to change much about how
+          the lot fills. The figure is what a driver of each kind pays there.
+        </p>
+        <div class="lone-wrap">
+          <table class="lone" id="lone" aria-labelledby="lone-title"></table>
+        </div>
+        <ul class="run-key" aria-label="Marks in the table">
+          <li>
+            <span class="swatch swatch-best" aria-hidden="true"></span>Best reply to that crowd
+          </li>
+          <li>
+            <span class="swatch swatch-own" aria-hidden="true"></span>What the crowd itself pays
+          </li>
+        </ul>
+        <p class="analysis-summary" id="lone-summary"></p>
+      </section>
+
+      <section class="panel how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <div class="prose">
+          <div>
+            <h3>The same people, three times</h3>
+            <p>
+              The seed fixes the drivers before any lot opens: the moment each one reaches the gate,
+              how long they will stay, and, for a mixed crowd, which rule they follow. All three
+              lots get that list. Cars arrive at random at a steady average rate, and a space is
+              taken from the moment of arrival until the stay is over, wherever it is. So the number
+              of cars inside is the same in all three lots at every moment, and when one is full
+              they all are and turn away the same car.
+            </p>
+            <p>
+              Nothing happens between an arrival and a departure, so the simulation jumps from event
+              to event. A driver decides on the state of the lot at the moment of arrival; the drive
+              you see afterwards is that decision played back.
+            </p>
+            <h3>What a driver can see</h3>
+            <p>
+              Only what is beside the car: whether the space next to it is free, and if it is, how
+              far the unbroken run of free spaces goes on. Nobody sees past a parked car, and nobody
+              knows what is free near the door without going there.
+            </p>
+            <h3>The rules</h3>
+            <table class="layout-table" id="rule-table">
+              <tbody></tbody>
+            </table>
+            <h3>What a driver pays</h3>
+            <p class="equation">
+              time = <var>driving in the lot</var> + <var>turning</var> + <var>walking</var>
+            </p>
+            <p id="cost-note"></p>
+            <p>
+              The colour of a car is this time minus the least it could have been: a straight drive
+              to whichever free space was cheapest on arrival, for someone who could see the whole
+              lot.
+            </p>
+          </div>
+          <div>
+            <h3>Where the three rules come from</h3>
+            <p>
+              Meek, optimistic and prudent are the strategies of Krapivsky and Redner’s 2019 paper
+              “Simple parking strategies”. Their lot is a line with no far end, cars arrive at rate
+              <var>λ</var> and each leaves at rate 1, so about <var>λ</var> cars are parked at any
+              time. Walking is as fast as driving, and the cost is the distance the car covers in
+              the lot plus the walk to the target. They find that the cost of the prudent and the
+              optimistic rule both grow in proportion to <var>λ</var>, that prudent is the cheaper
+              of the two on average, and that the meek lot sprawls out to a distance of order
+              <var>e</var><sup><var>λ</var></sup
+              >.
+            </p>
+            <p>
+              With those assumptions and a lot far longer than the row of parked cars, which is how
+              the tests run it, this model agrees: the test suite checks that prudent beats
+              optimistic at
+              <var>λ</var> = 50, 100 and 200 with costs of about 1.2 <var>λ</var> and 2.2
+              <var>λ</var>, that the optimistic lot keeps its door space taken <var>λ</var>/(1 +
+              <var>λ</var>) of the time, and that the meek span grows like <var>e</var
+              ><sup><var>λ</var></sup
+              >. The two prefactors are my measurements; the paper, as far as I could check it,
+              gives the ranking and the linear growth but not these numbers.
+            </p>
+            <p>
+              The “lot from the paper” preset borrows the equal speeds and the one-way walk but
+              keeps the gate. There the meek lot comes out on top: when walking is as fast as
+              driving, every space reached without backing out costs exactly the same, and the meek
+              driver never backs out.
+            </p>
+            <h3>Where this page differs</h3>
+            <p>
+              The lot has a far end, the gate, so the meek lot cannot sprawl for ever. Once the
+              parked cars reach the gate, a meek driver takes the first free space on the way in,
+              which is what “grab the first one you see” means in a real car park. The car’s
+              distance is counted from the gate; the paper does not say where it starts counting,
+              and with equal speeds it makes no difference to the ranking. Driving is faster than
+              walking, the walk is counted both ways, backing out costs time, and stays have a
+              minimum of two minutes. The threshold rule and the mixed crowd are additions.
+            </p>
+            <h3>What this leaves out</h3>
+            <p>
+              Other cars in the way. Every driver has the aisle to themselves, as in the paper,
+              where each car has parked before the next one enters. A real optimist reversing out
+              from the door would block whoever came in behind, and at a busy gate that is most of
+              the cost.
+            </p>
+            <p>
+              Everything that makes a car park a place: several rows, a second entrance,
+              pedestrians, spaces for wide cars, people who circle and wait for someone to leave.
+              Drivers here never wait, never change their rule and never learn which end fills up
+              first. Leaving the lot costs nothing, and the time people stay does not depend on how
+              far they had to walk.
+            </p>
+            <h3>How to read the numbers</h3>
+            <p>
+              As behaviour, not as a forecast for any car park. What I would trust is which rule
+              wins where, and why: the long run above, not a single afternoon.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        Made by
+        <a href="https://github.com/MehmetBurakTaskaya" rel="author">Mehmet Burak Taşkaya</a>. One
+        of a few small simulations of everyday questions.
+        <a href="https://github.com/MehmetBurakTaskaya/lastspot">Source on GitHub</a>, MIT licensed.
+      </p>
+    </footer>
+
+    <dialog id="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <dl>
+        <div>
+          <dt><kbd>Space</kbd></dt>
+          <dd>Play or pause</dd>
+        </div>
+        <div>
+          <dt><kbd>F</kbd></dt>
+          <dd>Follow the next driver, or stop</dd>
+        </div>
+        <div>
+          <dt><kbd>R</kbd></dt>
+          <dd>Restart with the same seed</dd>
+        </div>
+        <div>
+          <dt><kbd>N</kbd></dt>
+          <dd>New seed</dd>
+        </div>
+        <div>
+          <dt><kbd>S</kbd></dt>
+          <dd>Skip to closing</dd>
+        </div>
+        <div>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt>
+          <dd>Slower, faster</dd>
+        </div>
+        <div>
+          <dt><kbd>A</kbd></dt>
+          <dd>Run the long analysis</dd>
+        </div>
+        <div>
+          <dt><kbd>T</kbd></dt>
+          <dd>Light or dark theme</dd>
+        </div>
+        <div>
+          <dt><kbd>?</kbd></dt>
+          <dd>This list</dd>
+        </div>
+      </dl>
+      <form method="dialog">
+        <button class="primary" type="submit">Close</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
