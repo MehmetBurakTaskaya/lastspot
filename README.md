@@ -2,6 +2,8 @@
 
 **Should you grab the first parking space you see, or drive on and hope for one near the door?** Three copies of one car park, the same drivers arriving and leaving at the same moments, three ways to choose a space. The lots show who is at the door soonest, and what each habit does to everybody else.
 
+**What the runs say to do:** start looking roughly where the parked cars start and take the first free space from there. That habit beat driving on to the door at every level of crowding and won on 910 afternoons out of 1,000 — optimists walk 24 seconds less and pay a minute more sitting in the car for it. The catch is that it only holds while everyone else does it too: a car park full of patient drivers leaves its door spaces empty half the time, so the one driver who ignores this advice is parked in half the time.
+
 **English** | [Türkçe](README.tr.md)
 
 ![Three car parks through the same afternoon: meek, optimistic and prudent drivers](docs/media/hero.gif)

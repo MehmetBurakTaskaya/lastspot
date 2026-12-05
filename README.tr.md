@@ -2,6 +2,8 @@
 
 **Gördüğünüz ilk boş park yerine mi girmeli, yoksa kapıya yakın bir yer umuduyla devam mı etmeli?** Aynı otoparkın üç kopyası, aynı anlarda gelip aynı anlarda ayrılan aynı sürücüler ve yer seçmenin üç farklı yolu. Otoparklar kapıya kimin önce vardığını ve her alışkanlığın diğer herkese neye mal olduğunu gösteriyor.
 
+**Koşuların önerisi:** park etmiş arabaların başladığı yer civarında aramaya başlayın ve oradan sonraki ilk boş yere girin. Bu alışkanlık, her kalabalık düzeyinde kapıya kadar devam etmeyi geçti ve 1.000 öğleden sonranın 910'unda kazandı — iyimserler 24 saniye daha az yürüyor, karşılığında arabada bir dakika fazla oturuyor. İşin cilvesi, bunun ancak herkes aynı şeyi yaptığı sürece geçerli olması: sabırlı sürücülerle dolu bir otopark, kapıya en yakın yerleri zamanın yarısında boş bırakıyor; dolayısıyla bu tavsiyeye uymayan tek sürücü yarı sürede park etmiş oluyor.
+
 [English](README.md) | **Türkçe**
 
 ![Aynı öğleden sonrayı yaşayan üç otopark: çekingen, iyimser ve temkinli sürücüler](docs/media/hero.gif)
