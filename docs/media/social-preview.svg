@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <style>
+    text { font-family: 'Archivo Variable', 'Archivo', 'Arial Narrow', Arial, sans-serif; fill: #161b24; }
+    .title { font-size: 88px; font-weight: 700; font-stretch: 75%; letter-spacing: -2px; }
+    .name { font-size: 28px; font-weight: 650; font-stretch: 75%; }
+    .value { font-size: 28px; font-weight: 650; font-stretch: 75%; font-variant-numeric: tabular-nums; }
+    .note { font-size: 20px; font-weight: 500; fill: #5a6472; }
+  </style>
+  <rect width="1280" height="640" fill="#eef0f3" />
+  <text class="title" x="72" y="136">Grab the first space,</text>
+  <text class="title" x="72" y="226">or drive on to the door?</text>
+
+  <!-- Bar lengths are long-run averages at the default settings, 3 px per second: driving in ink, walking in blue (npm run measure). -->
+  <g transform="translate(72 306)">
+    <text class="name" x="0" y="26">Prudent</text>
+    <rect x="190" y="4" width="92" height="30" fill="#161b24" />
+    <rect x="282" y="4" width="324" height="30" fill="#1b5fd0" />
+    <text class="value" x="624" y="28">2 min 19 s</text>
+
+    <text class="name" x="0" y="96">Meek</text>
+    <rect x="190" y="74" width="63" height="30" fill="#161b24" />
+    <rect x="253" y="74" width="406" height="30" fill="#1b5fd0" />
+    <text class="value" x="677" y="98">2 min 36 s</text>
+
+    <text class="name" x="0" y="166">Optimistic</text>
+    <rect x="190" y="144" width="272" height="30" fill="#161b24" />
+    <rect x="462" y="144" width="252" height="30" fill="#1b5fd0" />
+    <text class="value" x="732" y="168">2 min 55 s</text>
+  </g>
+
+  <text class="note" x="72" y="548">Average time per driver, driving and walking, in a 60-space car park that is 70% full.</text>
+  <text class="note" x="72" y="578">The one optimist among prudent drivers: 1 min 18 s.</text>
+
+  <g transform="translate(1000 300)">
+    <rect x="0" y="0" width="208" height="150" fill="#fafbfc" />
+    <g fill="#2a6bd8">
+      <rect x="8" y="10" width="22" height="48" rx="5" />
+      <rect x="40" y="10" width="22" height="48" rx="5" />
+    </g>
+    <rect x="72" y="10" width="22" height="48" rx="5" fill="#d9b23f" />
+    <rect x="105" y="11" width="20" height="46" rx="5" fill="none" stroke="#5a6472" stroke-width="2" stroke-dasharray="5 4" />
+    <rect x="136" y="10" width="22" height="48" rx="5" fill="#c7402a" />
+    <rect x="168" y="10" width="22" height="48" rx="5" fill="#c7402a" />
+    <path d="M204 104H115V62" fill="none" stroke="#1b5fd0" stroke-width="3" />
+    <rect x="150" y="94" width="30" height="20" rx="5" fill="#161b24" />
+    <rect x="-10" y="-8" width="10" height="166" fill="#1b5fd0" />
+  </g>
+</svg>
