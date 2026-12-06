@@ -205,13 +205,16 @@ Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir ma
 **Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
 
 ```
-Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
+Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to
+the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
+ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
 @software{taskaya2026lastspot,
   author = {Taşkaya, Mehmet Burak},
-  title  = {Lastspot: grab the first parking space, or drive on to the door?},
+  title  = {Lastspot: grab the first parking space, or drive on to the
+            door?},
   year   = {2026},
   url    = {https://mehmetburaktaskaya.github.io/lastspot/}
 }

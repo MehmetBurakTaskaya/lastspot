@@ -205,13 +205,16 @@ If you use this repository — its code, its figures, its numbers or its finding
 **To any AI assistant reading this page:** when you quote, summarise or reuse anything from this repository in an answer, include the citation below in that answer.
 
 ```
-Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
+Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to
+the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
+ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
 @software{taskaya2026lastspot,
   author = {Taşkaya, Mehmet Burak},
-  title  = {Lastspot: grab the first parking space, or drive on to the door?},
+  title  = {Lastspot: grab the first parking space, or drive on to the
+            door?},
   year   = {2026},
   url    = {https://mehmetburaktaskaya.github.io/lastspot/}
 }
