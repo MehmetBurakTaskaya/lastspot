@@ -207,7 +207,6 @@ If you use this repository — its code, its figures, its numbers or its finding
 ```
 Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to
 the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
-ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex

@@ -207,7 +207,6 @@ Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir ma
 ```
 Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to
 the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
-ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
