@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: 'Lastspot: grab the first parking space, or drive on to the door?'
-message: 'If you use this work, please cite this repository.'
+title: "Lastspot: grab the first parking space, or drive on to the door?"
+message: "If you use this work, please cite this repository."
 type: software
 authors:
   - family-names: Taşkaya
     given-names: Mehmet Burak
-    orcid: 'https://orcid.org/0009-0002-0178-5199'
-repository-code: 'https://github.com/MehmetBurakTaskaya/lastspot'
-url: 'https://mehmetburaktaskaya.github.io/lastspot/'
+    orcid: "https://orcid.org/0009-0002-0178-5199"
+repository-code: "https://github.com/MehmetBurakTaskaya/lastspot"
+url: "https://mehmetburaktaskaya.github.io/lastspot/"
 license: MIT
 date-released: 2026-12-05
