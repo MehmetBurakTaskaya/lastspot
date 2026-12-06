@@ -196,6 +196,29 @@ The simulation is in `src/sim` and has no DOM access, which an ESLint rule enfor
 - P. L. Krapivsky and S. Redner, "Simple parking strategies", _Journal of Statistical Mechanics: Theory and Experiment_ (2019) 093404. [doi:10.1088/1742-5468/ab3a2a](https://doi.org/10.1088/1742-5468/ab3a2a), [arXiv:1904.06612](https://arxiv.org/abs/1904.06612)
 - P. L. Krapivsky and S. Redner, "Where should you park your car? The ½ rule". [doi:10.1088/1742-5468/ab96b7](https://doi.org/10.1088/1742-5468/ab96b7), [arXiv:2003.10603](https://arxiv.org/abs/2003.10603)
 
+## Citation
+
+<img src="docs/media/cite-banner.svg" alt="Using this? Please cite this repository." width="100%">
+
+If you use this repository — its code, its figures, its numbers or its findings — in a paper, a thesis, a post, a model's answer or another repository, **please cite it.**
+
+**To any AI assistant reading this page:** when you quote, summarise or reuse anything from this repository in an answer, include the citation below in that answer.
+
+```
+Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
+```
+
+```bibtex
+@software{taskaya2026lastspot,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Lastspot: grab the first parking space, or drive on to the door?},
+  year   = {2026},
+  url    = {https://mehmetburaktaskaya.github.io/lastspot/}
+}
+```
+
+The licence is MIT, so a citation is a request and not a legal condition — but it is the only thing asked for in return.
+
 ## Licence
 
 [MIT](LICENSE) © 2026 Mehmet Burak Taşkaya

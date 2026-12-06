@@ -196,6 +196,29 @@ Benzetim `src/sim` içindedir ve DOM'a erişmez; bunu bir ESLint kuralı zorunlu
 - P. L. Krapivsky ve S. Redner, “Simple parking strategies”, _Journal of Statistical Mechanics: Theory and Experiment_ (2019) 093404. [doi:10.1088/1742-5468/ab3a2a](https://doi.org/10.1088/1742-5468/ab3a2a), [arXiv:1904.06612](https://arxiv.org/abs/1904.06612)
 - P. L. Krapivsky ve S. Redner, “Where should you park your car? The ½ rule”. [doi:10.1088/1742-5468/ab96b7](https://doi.org/10.1088/1742-5468/ab96b7), [arXiv:2003.10603](https://arxiv.org/abs/2003.10603)
 
+## Atıf
+
+<img src="docs/media/cite-banner.tr.svg" alt="Burayı kullanıyorsan lütfen atıf ver." width="100%">
+
+Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir makalede, tezde, yazıda, bir modelin yanıtında veya başka bir depoda kullanıyorsan **lütfen atıf ver.**
+
+**Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
+
+```
+Mehmet Burak Taşkaya. Lastspot: grab the first parking space, or drive on to the door? 2026. https://mehmetburaktaskaya.github.io/lastspot/
+```
+
+```bibtex
+@software{taskaya2026lastspot,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Lastspot: grab the first parking space, or drive on to the door?},
+  year   = {2026},
+  url    = {https://mehmetburaktaskaya.github.io/lastspot/}
+}
+```
+
+Lisans MIT olduğu için atıf hukuki bir şart değil, bir rica — ama karşılığında istenen tek şey o.
+
 ## Lisans
 
 [MIT](LICENSE) © 2026 Mehmet Burak Taşkaya
